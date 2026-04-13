@@ -1,0 +1,11 @@
+[
+  {
+    "id": "001_intro_face",
+    "section": "intro",
+    "promptText": "Uncanny clay face emerging from darkness, smiling unnaturally, analog CRT distortion, subtle motion, flickering shadows, horror broadcast aesthetic",
+    "input": "./inputs/001_face.png",
+    "duration": 5,
+    "ratio": "1280:768",
+    "seed": 111
+  }
+]
