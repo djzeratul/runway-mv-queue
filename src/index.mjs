@@ -1,16 +1,22 @@
 import 'dotenv/config';
-import { runQueue } from './queue.mjs';
-import { loadShots } from './utils.mjs';
+import { parseArgs, loadShots, normalizeShots, filterShots, summarizePlan } from './utils.mjs';
+import { runSubmit } from './submit.mjs';
 
-const manifestPath = process.argv[2];
+const { command, manifestPath, options } = parseArgs(process.argv.slice(2));
+const rawShots = await loadShots(manifestPath);
+const shots = normalizeShots(rawShots, process.env.RUNWAY_DEFAULT_MODEL || 'gen4.5');
 
-if (!manifestPath) {
-  console.error('Usage: node src/index.mjs <shots.json>');
-  process.exit(1);
+if (command === 'plan') {
+  const selected = filterShots(shots, options);
+  const summary = summarizePlan(selected);
+  console.log(JSON.stringify(summary, null, 2));
+  process.exit(0);
 }
 
-const concurrency = Number(process.env.RUNWAY_CONCURRENCY || 2);
+if (command === 'submit') {
+  await runSubmit(shots, options);
+  process.exit(0);
+}
 
-const shots = await loadShots(manifestPath);
-
-await runQueue(shots, concurrency);
+console.error(`Unknown command: ${command}`);
+process.exit(1);

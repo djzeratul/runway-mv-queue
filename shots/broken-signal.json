@@ -1,11 +1,53 @@
 [
   {
-    "id": "001_intro_face",
+    "id": "001_intro_face_a",
     "section": "intro",
+    "status": "ready",
+    "priority": 1,
     "promptText": "Uncanny clay face emerging from darkness, smiling unnaturally, analog CRT distortion, subtle motion, flickering shadows, horror broadcast aesthetic",
     "input": "./inputs/001_face.png",
     "duration": 5,
     "ratio": "1280:768",
-    "seed": 111
+    "seed": 111,
+    "model": "gen4.5",
+    "notes": "primary opener"
+  },
+  {
+    "id": "002_signal_spike_a",
+    "section": "intro",
+    "status": "ready",
+    "priority": 2,
+    "promptText": "Glitching signal pulses tearing across screen, static bursts, corrupted transmission energy, harsh flicker, analog interference chaos",
+    "input": "./inputs/003_static.png",
+    "duration": 5,
+    "ratio": "1280:768",
+    "seed": 222,
+    "model": "gen4.5",
+    "notes": "intro texture insert"
+  },
+  {
+    "id": "003_tower_watch_a",
+    "section": "verse",
+    "status": "idea",
+    "priority": 3,
+    "promptText": "Broadcast tower in toxic fog, surveillance mood, eerie stillness, distant flickering lights, signal hum energy",
+    "input": "./inputs/002_tower.png",
+    "duration": 5,
+    "ratio": "1280:768",
+    "seed": 333,
+    "model": "gen4.5",
+    "notes": "waiting on prompt polish"
+  },
+  {
+    "id": "004_signal_break_a",
+    "section": "chorus",
+    "status": "ready",
+    "priority": 4,
+    "promptText": "Signal breaking free, beams of light piercing darkness, glitch fragments dissolving, chaotic motion becoming clean energy",
+    "duration": 5,
+    "ratio": "1280:768",
+    "seed": 444,
+    "model": "gen4.5",
+    "notes": "chorus release shot"
   }
 ]

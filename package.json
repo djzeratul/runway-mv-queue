@@ -1,13 +1,14 @@
 {
   "name": "runway-mv-queue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Queue runner for RunwayML music video generation",
+  "description": "Local shot planner and RunwayML submitter for music video generation",
   "scripts": {
-    "start": "node src/index.mjs shots/broken-signal.json",
-    "dev": "node --watch src/index.mjs shots/broken-signal.json"
+    "plan": "node src/index.mjs plan shots/broken-signal.json",
+    "submit": "node src/index.mjs submit shots/broken-signal.json"
   },
   "dependencies": {
-    "@runwayml/sdk": "^1.0.0"
+    "@runwayml/sdk": "^1.0.0",
+    "dotenv": "^16.4.5"
   }
 }
